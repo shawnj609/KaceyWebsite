@@ -2893,3 +2893,16 @@ button:focus-visible,
 
 .fire-flow-landscape-hero { padding-top:4px; }
 @media(max-width:600px) { .fire-flow-landscape-hero { padding-top:0; } }
+
+/* Bring the Nebula gallery heading closer to its photo header. */
+#nebula-gallery { min-height:0; align-content:start; padding-top:24px; row-gap:24px; }
+#nebula-gallery .scroll-gallery-heading h2 { margin-top:0; }
+
+/* Fill the portrait area instead of leaving blue letterboxing. */
+.mother-bio-photo img {
+  height:100%;
+  min-height:100%;
+  width:auto;
+  max-width:none;
+  object-fit:cover;
+}

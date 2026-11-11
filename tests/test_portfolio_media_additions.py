@@ -240,19 +240,19 @@ class PortfolioMediaAdditionsTest(unittest.TestCase):
 
     def test_affected_pages_request_the_updated_stylesheet(self):
         self.assertIn(
-            "site.css?v=approved-20261111",
+            "site.css?v=approved-20261111-final",
             self.actor.stylesheets,
         )
         self.assertIn(
-            "site.css?v=approved-20261111",
+            "site.css?v=approved-20261111-final",
             self.mother.stylesheets,
         )
         self.assertIn(
-            "site.css?v=approved-20261111",
+            "site.css?v=approved-20261111-final",
             self.fire.stylesheets,
         )
         self.assertIn(
-            "site.css?v=approved-20261111",
+            "site.css?v=approved-20261111-final",
             self.about.stylesheets,
         )
 
