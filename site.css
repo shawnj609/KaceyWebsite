@@ -1720,12 +1720,12 @@ h1 > span {
 }
 
 .filmmaker-title-section {
-  min-height: 100vh;
+  min-height: auto;
   display: grid;
   align-items: center;
   justify-items: center;
-  padding-top: clamp(96px, 14vh, 150px);
-  padding-bottom: clamp(72px, 10vw, 120px);
+  padding-top: clamp(48px, 6vw, 80px);
+  padding-bottom: clamp(32px, 4vw, 56px);
   scroll-margin-top: 40px;
   text-align: center;
 }
@@ -2817,3 +2817,79 @@ button:focus-visible,
     transition: none;
   }
 }
+
+.nebula-photo-header { position:relative; isolation:isolate; min-height:100vh; display:grid; align-items:start; padding:clamp(132px,22vh,220px) 0 72px; }
+.nebula-photo-header::before { content:""; position:absolute; inset:0 calc(50% - 50vw); z-index:-1; background:linear-gradient(90deg,rgba(0,0,0,.78),rgba(0,0,0,.08)),url("assets/nebula-header.webp") center / cover; }
+.nebula-photo-copy { width:min(540px,100%); padding:0 20px; }
+.nebula-photo-copy h2 { font-family:var(--font-display); font-size:clamp(4rem,9vw,8rem); margin:0 0 28px; }
+.nebula-photo-copy p { line-height:1.65; color:#f3e6cf; }
+
+/* YouTube playback with a separate bottom control bar. */
+.video-modal-window { aspect-ratio:auto; }
+.gallery-player-host .plyr { display:flex; flex-direction:column; --plyr-color-main:#c7a04d; }
+.gallery-player-host .plyr__video-wrapper { order:0; width:100%; }
+.gallery-player-host .plyr__controls { order:1; position:relative; inset:auto; transform:none; opacity:1; background:#141414; padding:10px; width:100%; }
+.gallery-player-host .plyr iframe { pointer-events:none; }
+.gallery-player-host .plyr--fullscreen-active .plyr__video-wrapper { flex:1; min-height:0; }
+.gallery-player-host .plyr--fullscreen-active .plyr__controls { flex-shrink:0; }
+
+.filmmaker-title-section .act-break-credit { margin: 0; }
+
+.corner-nav.scroll-navigation { position:fixed; z-index:50; padding:14px 18px; margin:-14px -18px 0 0; transition:opacity 180ms ease, transform 180ms ease, background-color 180ms ease; }
+.corner-nav.navigation-floating { background:rgba(0,0,0,.9); border-radius:4px; }
+.corner-nav.navigation-hidden:not(:focus-within):not(:hover) { opacity:0; transform:translateY(calc(-100% - 48px)); pointer-events:none; }
+@media(prefers-reduced-motion:reduce) { .corner-nav.scroll-navigation { transition:none; } }
+
+.fire-bio-section { position:relative; padding:clamp(40px,6vw,80px) 0; }
+.fire-bio-copy { width:min(720px,100%); margin:0 auto; }
+.fire-bio-copy .hekate-description { width:100%; margin:0; font-size:clamp(1.1rem,1.7vw,1.4rem); }
+.fire-bio-copy .hekate-resource-links { margin-top:28px; gap:20px; }
+#hekates-gallery-title > span:first-child { font-size:clamp(2.5rem,6vw,6rem); white-space:normal; }
+
+/* Keep the Fire title in the sky and the introduction at the dark photo edge. */
+.fire-hero { padding-top:clamp(92px,10vh,120px); }
+.fire-bio-section { z-index:2; margin-top:clamp(-200px,-18vh,-120px); padding-top:0; padding-bottom:clamp(48px,6vw,80px); }
+.fire-bio-copy { text-shadow:0 2px 16px #000; }
+@media(max-width:600px) {
+  .fire-hero { padding-top:100px; }
+  .fire-bio-section { margin-top:-120px; }
+}
+
+.fire-flow-hero { position:relative; isolation:isolate; width:100vw; margin-left:calc(50% - 50vw); min-height:90vh; background:#000; display:grid; grid-template-columns:1fr 1.2fr; align-items:center; }
+.fire-flow-photo { grid-column:2; grid-row:1; height:90vh; }
+.fire-flow-photo img { display:block; width:100%; height:100%; object-fit:contain; object-position:center; }
+.fire-flow-hero h2 { grid-column:1; grid-row:1; justify-self:center; display:grid; margin:0; padding:36px; font-family:var(--font-display); font-size:clamp(4rem,9vw,9rem); line-height:.9; color:#f3e6cf; }
+.fire-flow-hero .gold-text { color:#c7a04d; margin-left:.4em; }
+@media(max-width:600px) {
+ .fire-flow-hero { grid-template-columns:1fr; min-height:0; }
+ .fire-flow-photo { grid-column:1; height:auto; }
+ .fire-flow-photo img { height:auto; }
+ .fire-flow-hero h2 { align-self:start; justify-self:start; padding:28px 20px; font-size:clamp(3rem,12vw,4.5rem); text-shadow:0 2px 16px #000; z-index:1; }
+}
+
+.fire-flow-landscape-hero { position:relative; isolation:isolate; width:100vw; margin-left:calc(50% - 50vw); min-height:100vh; display:grid; align-items:start; justify-items:center; padding:clamp(92px,10vh,120px) 20px 60px; text-align:center; }
+.fire-flow-landscape-hero::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(180deg,rgba(0,0,0,.3),transparent 40%,rgba(0,0,0,.65)),url("assets/fire-flow-landscape.webp") center / cover; }
+.fire-flow-landscape-hero h2 { margin:0; color:#f3e6cf; font-family:var(--font-display); font-size:clamp(3.5rem,7vw,7rem); text-shadow:0 3px 24px #000; }
+.fire-flow-photo-card { display:block; aspect-ratio:16/10; }
+.fire-flow-photo-card img { object-position:center 45%; }
+.gallery-photo-dialog { border:0; padding:48px 20px 20px; background:#080808; color:#fff; max-width:95vw; max-height:95vh; }
+.gallery-photo-dialog::backdrop { background:rgba(0,0,0,.88); }
+.gallery-photo-dialog img { display:block; max-width:85vw; max-height:80vh; object-fit:contain; }
+.gallery-photo-dialog button { position:absolute; top:8px; right:12px; padding:8px 12px; background:#181818; border:1px solid #aaa; color:#fff; cursor:pointer; }
+@media(max-width:600px) { .fire-flow-landscape-hero { min-height:70vh; } .fire-flow-landscape-hero::before { background-position:65% center; } }
+
+/* Preserve the complete Fire Flow photograph and compact its gallery intro. */
+.fire-flow-landscape-hero { min-height:0; aspect-ratio:1884 / 1118; padding-top:clamp(36px,5vw,80px); }
+.fire-flow-landscape-hero::before { background-size:100% 100%,contain; background-repeat:no-repeat; background-color:#000; background-position:center; }
+#fire.full-width-work-gallery { min-height:0; align-content:start; padding-top:clamp(28px,3vw,48px); gap:clamp(20px,2.5vw,36px); }
+@media(max-width:600px) {
+ .fire-flow-landscape-hero { min-height:0; padding-top:20px; padding-bottom:20px; }
+ .fire-flow-landscape-hero h2 { font-size:clamp(2rem,8vw,3.5rem); }
+}
+#fire .scroll-gallery-heading h2 { margin:0; }
+
+.fire-flow-landscape-hero { padding-top:clamp(12px,1.5vw,24px); }
+@media(max-width:600px) { .fire-flow-landscape-hero { padding-top:8px; } }
+
+.fire-flow-landscape-hero { padding-top:4px; }
+@media(max-width:600px) { .fire-flow-landscape-hero { padding-top:0; } }

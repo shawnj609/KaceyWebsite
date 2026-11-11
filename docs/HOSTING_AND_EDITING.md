@@ -109,3 +109,7 @@ DNS can take time to propagate. GitHub will not finish HTTPS certificate setup u
 - If the workflow succeeds but a file is missing on the site, confirm the file is copied into `_site` in `.github/workflows/deploy-pages.yml`.
 - If HTTPS cannot be enforced yet, wait for DNS propagation and re-check the Pages settings.
 - If a future agent wants to add a framework, first prove why static HTML/CSS is insufficient.
+
+## Gallery playback and navigation
+
+Approved November 11, 2026: small self-hosted JavaScript files in `assets/` provide gallery playback, photo viewing, and navigation on upward scrolling. Plyr 3.8.5 and its icons/styles are vendored in `assets/`, with `plyr-LICENSE.md`; video streams still come from YouTube. Do not add a build system or package manager. YouTube may briefly display its own center indicator after playback changes; its timing is not controlled by the site. The deployment already copies the complete assets directory.

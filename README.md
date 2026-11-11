@@ -67,3 +67,7 @@ GitHub Actions runs `Deploy GitHub Pages`, creates a static `_site` bundle, uplo
 - Do not reference files from `photo_inbox/` in production HTML.
 - If deployment, domain, or workflow behavior changes, update `README.md`, `AGENTS.md`, and `docs/HOSTING_AND_EDITING.md` in the same change.
 
+
+## Gallery playback and navigation
+
+Approved November 11, 2026: small self-hosted JavaScript files in `assets/` provide gallery playback, photo viewing, and navigation on upward scrolling. Plyr 3.8.5 and its icons/styles are vendored in `assets/`, with `plyr-LICENSE.md`; video streams still come from YouTube. Do not add a build system or package manager. YouTube may briefly display its own center indicator after playback changes; its timing is not controlled by the site. The deployment already copies the complete assets directory.

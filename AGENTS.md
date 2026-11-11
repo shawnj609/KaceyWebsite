@@ -63,3 +63,7 @@ If you change hosting, DNS assumptions, branch names, deploy workflow behavior, 
 - `docs/HOSTING_AND_EDITING.md`
 - this `AGENTS.md`
 
+
+## Gallery playback and navigation
+
+Approved November 11, 2026: small self-hosted JavaScript files in `assets/` provide gallery playback, photo viewing, and navigation on upward scrolling. Plyr 3.8.5 and its icons/styles are vendored in `assets/`, with `plyr-LICENSE.md`; video streams still come from YouTube. Do not add a build system or package manager. YouTube may briefly display its own center indicator after playback changes; its timing is not controlled by the site. The deployment already copies the complete assets directory.

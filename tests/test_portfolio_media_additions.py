@@ -71,7 +71,7 @@ class PortfolioMediaAdditionsTest(unittest.TestCase):
         nebula_links = {
             link.get("href"): link
             for link in self.mother.links
-            if link.get("section") == "nebula"
+            if link.get("section") == "nebula-gallery"
         }
         image_sources = {image.get("src") for image in self.mother.images}
 
@@ -240,19 +240,19 @@ class PortfolioMediaAdditionsTest(unittest.TestCase):
 
     def test_affected_pages_request_the_updated_stylesheet(self):
         self.assertIn(
-            "site.css?v=gallery-cards-20261007",
+            "site.css?v=approved-20261111",
             self.actor.stylesheets,
         )
         self.assertIn(
-            "site.css?v=gallery-cards-20261007",
+            "site.css?v=approved-20261111",
             self.mother.stylesheets,
         )
         self.assertIn(
-            "site.css?v=gallery-cards-20261007",
+            "site.css?v=approved-20261111",
             self.fire.stylesheets,
         )
         self.assertIn(
-            "site.css?v=reconciled-20261007",
+            "site.css?v=approved-20261111",
             self.about.stylesheets,
         )
 
