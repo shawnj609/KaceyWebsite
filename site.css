@@ -1348,26 +1348,17 @@ h1 > span {
   color: #c7a04d;
 }
 
-.actor-name {
-  margin: 0;
-  text-align: center;
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 4vw, 3rem);
-  line-height: 1.1;
-}
-
 .actor-taglines {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.35rem 1.5rem;
-  margin: 0.75rem 0 1.5rem;
-  padding: 0;
-  list-style: none;
-  text-align: center;
+  margin: 0 0 1.5rem;
   color: #e3c987;
   font-family: var(--font-display);
   font-size: 1rem;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.actor-taglines span {
+  display: inline-block;
 }
 
 .actor-intro-bio {
@@ -2878,8 +2869,8 @@ button:focus-visible,
 @media(prefers-reduced-motion:reduce) { .corner-nav.scroll-navigation { transition:none; } }
 
 .fire-bio-section { position:relative; padding:clamp(40px,6vw,80px) 0; }
-.fire-bio-copy { width:min(720px,100%); margin:0 auto; }
-.fire-bio-copy .hekate-description { width:100%; margin:0; font-size:clamp(1.1rem,1.7vw,1.4rem); }
+.fire-bio-copy { width:min(960px,100%); margin:0 auto; }
+.fire-bio-copy .hekate-description { width:100%; margin:0; font-family:var(--font-body); font-size:clamp(0.95rem,1.18vw,1.08rem); line-height:1.62; }
 .fire-bio-copy .hekate-resource-links { margin-top:28px; gap:20px; }
 #hekates-gallery-title > span:first-child { font-size:clamp(2.5rem,6vw,6rem); white-space:normal; }
 
@@ -2945,7 +2936,7 @@ button:focus-visible,
 }
 
 .fire-page { background: #000; }
-.fire-page .fire-bio-section { margin-top: 0; padding-top: clamp(32px, 5vw, 64px); }
+.fire-page .fire-bio-section { margin-top: 0; padding-top: calc(clamp(32px, 5vw, 64px) + 48px); }
 .fire-bio-copy p + p { margin-top: 1.2em; }
 
 @media (min-width: 861px) {
