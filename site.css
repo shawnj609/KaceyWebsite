@@ -261,6 +261,21 @@ a {
   transform: translateX(clamp(16px, 3vw, 46px));
 }
 
+.artist-lockup {
+  width: max-content;
+}
+
+.artist-lockup small {
+  display: block;
+  margin-top: 0.25rem;
+  text-align: center;
+  font-family: inherit;
+  font-weight: inherit;
+  font-size: 0.8rem;
+  line-height: 1.2;
+  color: var(--cream, #f3e6cf);
+}
+
 .mother-bio-copy p {
   width: min(520px, 100%);
   margin: clamp(24px, 4vw, 38px) 0 0;
@@ -383,7 +398,7 @@ a {
   z-index: -1;
   content: "";
   background:
-    linear-gradient(180deg, rgba(0, 0, 0, 0.58) 0, rgba(0, 0, 0, 0.16) 40%, rgba(0, 0, 0, 0.2) 62%, rgba(0, 0, 0, 0.88) 100%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.58) 0, rgba(0, 0, 0, 0.16) 40%, rgba(0, 0, 0, 0.2) 62%, #000 100%),
     radial-gradient(circle at 50% 46%, rgba(0, 0, 0, 0) 0, rgba(0, 0, 0, 0.42) 82%),
     url("assets/hekates-torch.png") center center / cover,
     #030100;
@@ -1331,6 +1346,28 @@ h1 > span {
 
 .actor-heading .gold-text {
   color: #c7a04d;
+}
+
+.actor-name {
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.1;
+}
+
+.actor-taglines {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem 1.5rem;
+  margin: 0.75rem 0 1.5rem;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+  color: #e3c987;
+  font-family: var(--font-display);
+  font-size: 1rem;
 }
 
 .actor-intro-bio {
@@ -2547,7 +2584,7 @@ h1 > span {
 
   .fire-hero::before {
     background:
-      linear-gradient(180deg, rgba(0, 0, 0, 0.6) 0, rgba(0, 0, 0, 0.26) 44%, rgba(0, 0, 0, 0.9) 100%),
+      linear-gradient(180deg, rgba(0, 0, 0, 0.6) 0, rgba(0, 0, 0, 0.26) 44%, #000 100%),
       url("assets/hekates-torch.png") center center / cover,
       #030100;
   }
@@ -2905,4 +2942,30 @@ button:focus-visible,
   width:auto;
   max-width:none;
   object-fit:cover;
+}
+
+.fire-page { background: #000; }
+.fire-page .fire-bio-section { margin-top: 0; padding-top: clamp(32px, 5vw, 64px); }
+.fire-bio-copy p + p { margin-top: 1.2em; }
+
+@media (min-width: 861px) {
+  .mother-bio-section {
+    grid-template-columns: 1fr 1fr;
+    column-gap: clamp(24px, 3vw, 48px);
+  }
+
+  .mother-bio-photo {
+    right: calc(50% + clamp(12px, 1.5vw, 24px));
+  }
+
+  .mother-bio-photo img {
+    max-width: 100%;
+    object-position: center;
+  }
+
+  .mother-bio-copy {
+    grid-column: 2;
+    justify-self: start;
+    margin-inline: 0;
+  }
 }
