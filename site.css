@@ -2936,7 +2936,12 @@ button:focus-visible,
 }
 
 .fire-page { background: #000; }
-.fire-page .fire-bio-section { margin-top: 0; padding-top: calc(clamp(32px, 5vw, 64px) + 48px); }
+/* The feet sit 83% down the centered 2000 x 1333 cover photo. */
+.fire-page .fire-hero { min-height: max(100vh, 46vw); }
+.fire-page .fire-bio-section {
+  margin-top: calc(max(33vh, 22vw) - max(50vh, 23vw));
+  padding-top: 12px;
+}
 .fire-bio-copy p + p { margin-top: 1.2em; }
 
 @media (min-width: 861px) {
